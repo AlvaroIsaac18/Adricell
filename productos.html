@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADRICELL | Catálogo Profesional</title>
+    <meta name="description" content="Catálogo completo..." />
+    <link rel="icon" type="image/x-icon" href="./assets/img/logo.jpg" />
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="btn-whasap">
+      <a
+        href="#top"
+        id="scrollToTopBtn"
+        class="scroll-to-top-float"
+        style="display: none"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+      <a
+        href="https://wa.me/584120000000"
+        class="whatsapp-float"
+        target="_blank"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+    </div>
+
+    <header class="navbar-m animate__animated animate__fadeInDown" id="top">
+      <div
+        class="container-fluid d-flex justify-content-between align-items-center h-100"
+      >
+        <div class="logo d-flex align-items-center">
+          <a
+            href="index.html"
+            class="d-flex align-items-center text-decoration-none"
+          >
+            <img src="./assets/img/logo.jpg" alt="Logo Adricell" />
+            <h4><span>ADRI</span><span>CELL</span></h4>
+          </a>
+        </div>
+        <div class="menu-btn">
+          <i class="bi bi-list open-icon"></i
+          ><i class="bi bi-x-lg close-icon none"></i>
+        </div>
+        <nav class="menu-navbar">
+          <ul class="d-flex flex-column flex-md-row align-items-center">
+            <li>
+              <form
+                class="d-flex search-m"
+                role="search"
+                onsubmit="event.preventDefault();"
+              >
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Buscar modelo..."
+                />
+                <button class="btn-search-m" type="button" id="searchBtn">
+                  <i class="bi bi-search"></i>
+                </button>
+              </form>
+            </li>
+            <li class="item-nav-m">
+              <a href="index.html"><i class="bi bi-house"></i> Inicio</a>
+            </li>
+            <li class="item-nav-m">
+              <a href="productos.html" class="active-link"
+                ><i class="bi bi-box-seam"></i> Productos</a
+              >
+            </li>
+            <li class="item-nav-m">
+              <a href="quienes-somos.html"
+                ><i class="bi bi-file-person"></i> Quiénes somos</a
+              >
+            </li>
+            <li class="item-nav-m">
+              <a href="contacto.html"
+                ><i class="bi bi-person-rolodex"></i> Contacto</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section
+      class="catalog-hero d-flex align-items-center justify-content-center text-center"
+    >
+      <div class="container animate__animated animate__fadeIn">
+        <h1 class="catalog-title">Nuestro Catálogo</h1>
+        <p class="text-white opacity-75">Encuentra tu smartphone ideal</p>
+      </div>
+    </section>
+
+    <main class="container py-5">
+      <div class="row mb-4 align-items-center control-bar-wrapper">
+        <div class="col-6 d-lg-none">
+          <button
+            class="btn btn-outline-primary w-100"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasFilters"
+          >
+            <i class="bi bi-funnel-fill"></i> Filtros
+          </button>
+        </div>
+
+        <div
+          class="col-6 col-lg-12 d-flex justify-content-end align-items-center gap-3"
+        >
+          <span class="fw-bold text-muted d-none d-sm-block">Moneda:</span>
+          <div class="currency-toggle-container">
+            <input
+              type="checkbox"
+              id="currencySwitch"
+              class="currency-checkbox"
+            />
+            <label for="currencySwitch" class="currency-label">
+              <span class="currency-usd">🇺🇸 USD</span>
+              <span class="currency-ves">🇻🇪 VES</span>
+              <div class="currency-ball"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <aside class="col-lg-3 d-none d-lg-block">
+          <div
+            class="filters-sidebar sticky-top custom-sidebar-style"
+            style="top: 100px; z-index: 1"
+          >
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="fw-bold m-0" style="color: var(--color-secundario)">
+                Filtros
+              </h4>
+              <button
+                class="btn btn-sm btn-link text-decoration-none"
+                id="resetFilters"
+              >
+                Limpiar
+              </button>
+            </div>
+            <hr />
+
+            <div class="filter-group mb-4">
+              <h6 class="fw-bold">
+                <i class="bi bi-cash-coin me-2"></i>Precio Máximo ($)
+              </h6>
+              <input
+                type="range"
+                class="form-range"
+                min="50"
+                max="1000"
+                step="10"
+                id="priceRange"
+                value="1000"
+              />
+              <div class="d-flex justify-content-between text-muted small">
+                <span>$0</span>
+                <span id="priceValue" class="fw-bold">$1000</span>
+              </div>
+            </div>
+
+            <div class="filter-group mb-4">
+              <h6 class="fw-bold"><i class="bi bi-tag-fill me-2"></i>Marcas</h6>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-brand"
+                  type="checkbox"
+                  value="samsung"
+                  id="brandSamsung"
+                />
+                <label class="form-check-label" for="brandSamsung"
+                  >Samsung</label
+                >
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-brand"
+                  type="checkbox"
+                  value="xiaomi"
+                  id="brandXiaomi"
+                />
+                <label class="form-check-label" for="brandXiaomi"
+                  >Xiaomi / Redmi</label
+                >
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-brand"
+                  type="checkbox"
+                  value="tecno"
+                  id="brandTecno"
+                />
+                <label class="form-check-label" for="brandTecno">Tecno</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-brand"
+                  type="checkbox"
+                  value="infinix"
+                  id="brandInfinix"
+                />
+                <label class="form-check-label" for="brandInfinix"
+                  >Infinix</label
+                >
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-brand"
+                  type="checkbox"
+                  value="honor"
+                  id="brandHonor"
+                />
+                <label class="form-check-label" for="brandHonor">Honor</label>
+              </div>
+            </div>
+
+            <div class="filter-group mb-4">
+              <h6 class="fw-bold">
+                <i class="bi bi-memory me-2"></i>Memoria RAM
+              </h6>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-ram"
+                  type="checkbox"
+                  value="4"
+                  id="ram4"
+                />
+                <label class="form-check-label" for="ram4">4 GB</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-ram"
+                  type="checkbox"
+                  value="8"
+                  id="ram8"
+                />
+                <label class="form-check-label" for="ram8">8 GB</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-ram"
+                  type="checkbox"
+                  value="12"
+                  id="ram12"
+                />
+                <label class="form-check-label" for="ram12">12 GB+</label>
+              </div>
+            </div>
+
+            <div class="filter-group mb-4">
+              <h6 class="fw-bold">
+                <i class="bi bi-hdd-fill me-2"></i>Almacenamiento
+              </h6>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-storage"
+                  type="checkbox"
+                  value="128"
+                  id="s128"
+                />
+                <label class="form-check-label" for="s128">128 GB</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-storage"
+                  type="checkbox"
+                  value="256"
+                  id="s256"
+                />
+                <label class="form-check-label" for="s256">256 GB</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input filter-storage"
+                  type="checkbox"
+                  value="512"
+                  id="s512"
+                />
+                <label class="form-check-label" for="s512">512 GB</label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="col-lg-9">
+          <div class="brand-slider-wrapper mb-5 scroll-effect">
+            <div class="brand-track" id="brandTrack">
+              <div class="brand-pill" data-brand="samsung">
+                <img src="./assets/img/samsung.png" alt="Samsung" />
+              </div>
+              <div class="brand-pill" data-brand="xiaomi">
+                <img src="./assets/img/redmi.png" alt="Xiaomi" />
+              </div>
+              <div class="brand-pill" data-brand="tecno">
+                <img src="./assets/img/tecno_logo.jpg" alt="Tecno" />
+              </div>
+              <div class="brand-pill" data-brand="infinix">
+                <img src="./assets/img/inifinix_logo.png" alt="Infinix" />
+              </div>
+              <div class="brand-pill" data-brand="honor">
+                <img src="./assets/img/honor_logo.png" alt="Honor" />
+              </div>
+              <div class="brand-pill" data-brand="all">
+                <span class="fw-bold text-muted">VER TODO</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4" id="productsContainer">
+            <div
+              class="col-md-6 col-lg-4 product-item animate__animated animate__fadeInUp"
+              data-brand="samsung"
+              data-ram="8"
+              data-storage="256"
+              data-price="380"
+            >
+              <div class="product-card h-100">
+                <div class="card-image-container">
+                  <img
+                    src="./assets/img/samsung_A36.PNG"
+                    alt="Samsung A54"
+                    class="card-image"
+                  />
+                  <span class="badge-new">Nuevo</span>
+                  <div class="overlay-actions">
+                    <button class="action-btn">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                    <button class="action-btn">
+                      <i class="bi bi-heart"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="card-content">
+                  <small class="text-muted text-uppercase">Samsung</small>
+                  <h5 class="card-title text-truncate">Galaxy A36 5G</h5>
+                  <div class="specs-row">
+                    <span><i class="bi bi-memory"></i> 8GB</span>
+                    <span><i class="bi bi-hdd"></i> 256GB</span>
+                  </div>
+                  <div class="price-row mt-3">
+                    <span class="currency-symbol">$</span>
+                    <span class="price-amount" data-usd="380">380</span>
+                    <span class="currency-code">USD</span>
+                  </div>
+                </div>
+                <div class="card-footer bg-white border-top-0 pt-0 pb-3">
+                  <a href="./product-details.html" class="btn-cart w-100"
+                    >Comprar <i class="bi bi-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="col-md-6 col-lg-4 product-item animate__animated animate__fadeInUp"
+              data-brand="tecno"
+              data-ram="12"
+              data-storage="256"
+              data-price="180"
+            >
+              <div class="product-card h-100">
+                <div class="card-image-container">
+                  <img
+                    src="./assets/img/tecno_camon_20pro.jpg"
+                    alt="Tecno Spark 20"
+                    class="card-image"
+                  />
+                  <span class="badge-offer">Oferta</span>
+                  <div class="overlay-actions">
+                    <button class="action-btn">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="card-content">
+                  <small class="text-muted text-uppercase">Tecno</small>
+                  <h5 class="card-title text-truncate">Tecno Camon 20 Pro</h5>
+                  <div class="specs-row">
+                    <span><i class="bi bi-memory"></i> 12GB</span
+                    ><span><i class="bi bi-hdd"></i> 256GB</span>
+                  </div>
+                  <div class="price-row mt-3">
+                    <span class="currency-symbol">$</span
+                    ><span class="price-amount" data-usd="180">180</span
+                    ><span class="currency-code">USD</span>
+                  </div>
+                </div>
+                <div class="card-footer bg-white border-top-0 pt-0 pb-3">
+                  <a href="#" class="btn-cart w-100"
+                    >Comprar <i class="bi bi-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="col-md-6 col-lg-4 product-item animate__animated animate__fadeInUp"
+              data-brand="infinix"
+              data-ram="8"
+              data-storage="256"
+              data-price="240"
+            >
+              <div class="product-card h-100">
+                <div class="card-image-container">
+                  <img
+                    src="./assets/img/infinix_zero.jpg"
+                    alt="Infinix"
+                    class="card-image"
+                  />
+                </div>
+                <div class="card-content">
+                  <small class="text-muted text-uppercase">Infinix</small>
+                  <h5 class="card-title text-truncate">Infinix Zero 30</h5>
+                  <div class="specs-row">
+                    <span><i class="bi bi-memory"></i> 8GB</span
+                    ><span><i class="bi bi-hdd"></i> 256GB</span>
+                  </div>
+                  <div class="price-row mt-3">
+                    <span class="currency-symbol">$</span
+                    ><span class="price-amount" data-usd="240">240</span
+                    ><span class="currency-code">USD</span>
+                  </div>
+                </div>
+                <div class="card-footer bg-white border-top-0 pt-0 pb-3">
+                  <a href="#" class="btn-cart w-100"
+                    >Comprar <i class="bi bi-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="col-md-6 col-lg-4 product-item animate__animated animate__fadeInUp"
+              data-brand="honor"
+              data-ram="8"
+              data-storage="128"
+              data-price="210"
+            >
+              <div class="product-card h-100">
+                <div class="card-image-container">
+                  <img
+                    src="./assets/img/hONOR_X8c.PNG"
+                    alt="Redmi"
+                    class="card-image"
+                  />
+                </div>
+                <div class="card-content">
+                  <small class="text-muted text-uppercase">HONOR</small>
+                  <h5 class="card-title text-truncate">Honor X8c</h5>
+                  <div class="specs-row">
+                    <span><i class="bi bi-memory"></i> 8GB</span
+                    ><span><i class="bi bi-hdd"></i> 128GB</span>
+                  </div>
+                  <div class="price-row mt-3">
+                    <span class="currency-symbol">$</span
+                    ><span class="price-amount" data-usd="210">210</span
+                    ><span class="currency-code">USD</span>
+                  </div>
+                </div>
+                <div class="card-footer bg-white border-top-0 pt-0 pb-3">
+                  <a href="#" class="btn-cart w-100"
+                    >Comprar <i class="bi bi-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="col-md-6 col-lg-4 product-item animate__animated animate__fadeInUp"
+              data-brand="xiaomi"
+              data-ram="8"
+              data-storage="512"
+              data-price="260"
+            >
+              <div class="product-card h-100">
+                <div class="card-image-container">
+                  <img
+                    src="./assets/img/redmi_Note_14_PRO_5G.PNG"
+                    alt="Honor"
+                    class="card-image"
+                  />
+                </div>
+                <div class="card-content">
+                  <small class="text-muted text-uppercase">XIAOMI</small>
+                  <h5 class="card-title text-truncate">Redmi Note 14 Pro+5G</h5>
+                  <div class="specs-row">
+                    <span><i class="bi bi-memory"></i> 8GB</span
+                    ><span><i class="bi bi-hdd"></i> 512GB</span>
+                  </div>
+                  <div class="price-row mt-3">
+                    <span class="currency-symbol">$</span
+                    ><span class="price-amount" data-usd="260">260</span
+                    ><span class="currency-code">USD</span>
+                  </div>
+                </div>
+                <div class="card-footer bg-white border-top-0 pt-0 pb-3">
+                  <a href="#" class="btn-cart w-100"
+                    >Comprar <i class="bi bi-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="col-md-6 col-lg-4 product-item animate__animated animate__fadeInUp"
+              data-brand="xiaomi"
+              data-ram="4"
+              data-storage="128"
+              data-price="95"
+            >
+              <div class="product-card h-100">
+                <div class="card-image-container">
+                  <img
+                    src="./assets/img/redmi_13_note_pro.jpg"
+                    alt="Smart"
+                    class="card-image"
+                  />
+                </div>
+                <div class="card-content">
+                  <small class="text-muted text-uppercase">XIAOMI</small>
+                  <h5 class="card-title text-truncate">Redmi Note 13 Pro</h5>
+                  <div class="specs-row">
+                    <span><i class="bi bi-memory"></i> 4GB</span
+                    ><span><i class="bi bi-hdd"></i> 128GB</span>
+                  </div>
+                  <div class="price-row mt-3">
+                    <span class="currency-symbol">$</span
+                    ><span class="price-amount" data-usd="95">95</span
+                    ><span class="currency-code">USD</span>
+                  </div>
+                </div>
+                <div class="card-footer bg-white border-top-0 pt-0 pb-3">
+                  <a href="#" class="btn-cart w-100"
+                    >Comprar <i class="bi bi-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="noResults" class="text-center py-5 d-none">
+            <i class="bi bi-emoji-frown display-4 text-muted"></i>
+            <h4 class="mt-3">No encontramos resultados</h4>
+            <p>Intenta ajustar los filtros.</p>
+          </div>
+
+          <nav
+            aria-label="Navegación de productos"
+            class="mt-5"
+            id="paginationContainer"
+          ></nav>
+        </div>
+      </div>
+    </main>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasFilters">
+      <div class="offcanvas-body">
+        <p>
+          Para la versión móvil, copia el contenido del div "filters-sidebar"
+          aquí.
+        </p>
+      </div>
+    </div>
+
+    <footer class="adrice-footer scroll-effect reveal-element">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="adrice-logo">ADRICELL</div>
+            <div class="social-icons">
+              <a href="#" target="_blank"><i class="bi bi-facebook"></i></a>
+              <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+              <a href="#" target="_blank"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="column-title">Compañía</h4>
+            <ul class="footer-links">
+              <li><a href="#">Catálogo</a></li>
+              <li><a href="#">Ofertas</a></li>
+              <li><a href="#">Sobre Nosotros</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="column-title">Soporte</h4>
+            <ul class="footer-links">
+              <li><a href="#">Centro de Ayuda</a></li>
+              <li><a href="#">Garantías</a></li>
+              <li><a href="#">Contáctanos</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column footer-newsletter">
+            <h4 class="column-title">Suscríbete</h4>
+            <p>Recibe ofertas exclusivas de ADRICELL.</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Tu Email" required />
+              <button type="submit">Suscribirse</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="copyright">
+            Copyright &copy; 2025 ADRICELL. Todos los derechos reservados.
+          </p>
+          <div class="legal-links">
+            <a href="#">Privacidad</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <button id="adricell-chat-trigger" class="adricell-chat-btn">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+        ></path>
+      </svg>
+      <span class="notification-badge">1</span>
+    </button>
+
+    <div id="adricell-chat-window" class="adricell-chat-window none">
+      <div class="chat-header">
+        <div class="header-info">
+          <div class="avatar-bot">
+            <img
+              src="https://ui-avatars.com/api/?name=Cell+Bot&background=fff&color=f04fac"
+              alt="Bot Avatar"
+            />
+            <span class="status-dot"></span>
+          </div>
+          <div class="text-info">
+            <h4>Chat con Adricell</h4>
+            <p>Respondemos en segundos</p>
+          </div>
+        </div>
+        <button id="close-chat-btn" class="close-btn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="chat-messages" class="chat-body">
+        <div class="message bot-message">
+          <p>
+            ¡Hola! Soy Cell, tu asistente virtual de ADRICELL. ¿En qué puedo
+            ayudarte hoy?
+          </p>
+          <div class="quick-actions">
+            <button onclick="sendQuickMessage('Ver catálogo')">
+              Ver catálogo
+            </button>
+            <button onclick="sendQuickMessage('Soporte técnico')">
+              Soporte
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-footer">
+        <form id="chat-form" onsubmit="handleChatSubmit(event)">
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Escribe tu mensaje..."
+            autocomplete="off"
+          />
+          <button type="submit" id="send-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/script.js"></script>
+    <script type="module" src="./assets/js/chatbot.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // ----------------------------------------------------
+        // --- 1. VARIABLES GLOBALES (MONEDA Y FILTRO) ---
+        // ----------------------------------------------------
+
+        // VARIABLES DE MONEDA
+        const currencySwitch = document.getElementById("currencySwitch");
+        // Estas NodeLists capturan TODOS los elementos de precio en la página
+        const priceAmounts = document.querySelectorAll(".price-amount");
+        const currencyCodes = document.querySelectorAll(".currency-code");
+        const currencySymbols = document.querySelectorAll(".currency-symbol");
+
+        const TASA_CAMBIO_FALLBACK = 36.5; // Tasa de respaldo
+        const API_URL =
+          "https://pydolarvenezuela-api.vercel.app/api/v1/dollar/bcv";
+        let TASA_CAMBIO_ACTUAL = TASA_CAMBIO_FALLBACK;
+
+        // VARIABLES DE FILTRO Y PAGINACIÓN
+        const products = Array.from(document.querySelectorAll(".product-item")); // Todos los productos
+        const productsContainer = document.getElementById("productsContainer");
+        const paginationContainer = document.getElementById(
+          "paginationContainer"
+        );
+        const noResultsMsg = document.getElementById("noResults");
+        const itemsPerPage = 6; // Productos por página
+        let currentPage = 1;
+        let filteredProducts = [...products]; // Copia de productos iniciales
+
+        const searchInput = document.getElementById("searchInput");
+        const priceRange = document.getElementById("priceRange");
+        const priceValue = document.getElementById("priceValue");
+        const resetBtn = document.getElementById("resetFilters");
+
+        // Checkboxes y Botones
+        const brandCheckboxes = document.querySelectorAll(".filter-brand");
+        const ramCheckboxes = document.querySelectorAll(".filter-ram");
+        const storageCheckboxes = document.querySelectorAll(".filter-storage");
+        const brandPills = document.querySelectorAll(".brand-pill");
+
+        // ----------------------------------------------------
+        // --- 2. FUNCIÓN DE MONEDA ---
+        // ----------------------------------------------------
+
+        /**
+         * Función Asíncrona para obtener la tasa de cambio.
+         */
+        async function fetchExchangeRate() {
+          try {
+            const response = await fetch(API_URL);
+            if (!response.ok) throw new Error(`Error: ${response.status}`);
+            const data = await response.json();
+            const newRate = data.monitors.bcv.price;
+
+            if (newRate && newRate > 0) {
+              TASA_CAMBIO_ACTUAL = parseFloat(newRate);
+            } else {
+              throw new Error("Tasa obtenida no válida.");
+            }
+          } catch (error) {
+            console.error(
+              "Error al obtener la tasa de cambio dinámica. Usando tasa de respaldo.",
+              error
+            );
+            TASA_CAMBIO_ACTUAL = TASA_CAMBIO_FALLBACK;
+          }
+        }
+
+        /**
+         * Función para aplicar la conversión a todos los elementos de precio.
+         * Se llama al inicio y después de cada cambio en el switch o al renderizar.
+         */
+        function applyCurrencyConversion() {
+          if (!currencySwitch) return;
+
+          const isVES = currencySwitch.checked;
+          const tasa = TASA_CAMBIO_ACTUAL;
+
+          priceAmounts.forEach((priceEl, index) => {
+            // Se asume que el precio base está en el data-usd attribute
+            const usdPrice = parseFloat(priceEl.getAttribute("data-usd"));
+
+            if (isVES) {
+              // Cambiar a Bolívares (VES)
+              const vesPrice = usdPrice * tasa;
+              priceEl.textContent = new Intl.NumberFormat("es-VE", {
+                minimumFractionDigits: 2,
+              }).format(vesPrice.toFixed(2));
+
+              if (currencyCodes[index])
+                currencyCodes[index].textContent = "VES";
+              if (currencySymbols[index])
+                currencySymbols[index].textContent = "Bs";
+
+              // Animación simple
+              priceEl.classList.add("animate__animated", "animate__flipInX");
+              setTimeout(
+                () =>
+                  priceEl.classList.remove(
+                    "animate__animated",
+                    "animate__flipInX"
+                  ),
+                1000
+              );
+            } else {
+              // Cambiar a Dólares (USD)
+              priceEl.textContent = new Intl.NumberFormat("en-US", {
+                minimumFractionDigits: 2,
+              }).format(usdPrice.toFixed(2));
+
+              if (currencyCodes[index])
+                currencyCodes[index].textContent = "USD";
+              if (currencySymbols[index])
+                currencySymbols[index].textContent = "$";
+            }
+          });
+        }
+
+        // ----------------------------------------------------
+        // --- 3. FUNCIONES DE FILTRO Y PAGINACIÓN ---
+        // ----------------------------------------------------
+
+        /**
+         * Función principal de filtrado.
+         */
+        function applyFilters() {
+          // A. Obtener valores de los filtros
+          const searchText = searchInput ? searchInput.value.toLowerCase() : "";
+          const maxPrice = priceRange ? parseInt(priceRange.value) : 1000;
+
+          const selectedBrands = Array.from(brandCheckboxes)
+            .filter((cb) => cb.checked)
+            .map((cb) => cb.value);
+          const selectedRam = Array.from(ramCheckboxes)
+            .filter((cb) => cb.checked)
+            .map((cb) => cb.value);
+          const selectedStorage = Array.from(storageCheckboxes)
+            .filter((cb) => cb.checked)
+            .map((cb) => cb.value);
+
+          // B. Filtrar el array de productos
+          filteredProducts = products.filter((product) => {
+            const pBrand = product.getAttribute("data-brand") || "";
+            const pRam = product.getAttribute("data-ram") || "";
+            const pStorage = product.getAttribute("data-storage") || "";
+            const pPrice = parseFloat(product.getAttribute("data-price")) || 0; // Precio base en USD
+
+            // Búsqueda Texto
+            const pTitle = product.querySelector(".card-title")
+              ? product.querySelector(".card-title").textContent.toLowerCase()
+              : "";
+            const matchesSearch =
+              pTitle.includes(searchText) || pBrand.includes(searchText);
+
+            // Filtro Precio
+            const matchesPrice = pPrice <= maxPrice;
+
+            // Filtro Marcas (Si no hay seleccionadas, pasan todas)
+            const matchesBrand =
+              selectedBrands.length === 0 || selectedBrands.includes(pBrand);
+
+            // Filtro RAM
+            const matchesRam =
+              selectedRam.length === 0 || selectedRam.includes(pRam);
+
+            // Filtro Almacenamiento
+            const matchesStorage =
+              selectedStorage.length === 0 ||
+              selectedStorage.includes(pStorage);
+
+            return (
+              matchesSearch &&
+              matchesPrice &&
+              matchesBrand &&
+              matchesRam &&
+              matchesStorage
+            );
+          });
+
+          // C. Reiniciar a página 1 y renderizar
+          currentPage = 1;
+          renderProducts();
+          renderPagination();
+        }
+
+        /**
+         * Renderiza los productos de la página actual.
+         */
+        function renderProducts() {
+          if (!productsContainer) return;
+
+          productsContainer.innerHTML = "";
+
+          if (filteredProducts.length === 0) {
+            if (noResultsMsg) noResultsMsg.classList.remove("d-none");
+          } else {
+            if (noResultsMsg) noResultsMsg.classList.add("d-none");
+          }
+
+          const start = (currentPage - 1) * itemsPerPage;
+          const end = start + itemsPerPage;
+          const productsToShow = filteredProducts.slice(start, end);
+
+          productsToShow.forEach((product) => {
+            productsContainer.appendChild(product);
+            // Re-aplicar animación
+            product.classList.remove("animate__fadeInUp");
+            void product.offsetWidth;
+            product.classList.add("animate__fadeInUp");
+          });
+
+          // CRÍTICO: Re-aplicar la conversión después de renderizar
+          applyCurrencyConversion();
+        }
+
+        /**
+         * Renderiza los controles de paginación.
+         */
+        function renderPagination() {
+          if (!paginationContainer) return;
+
+          paginationContainer.innerHTML = "";
+          const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+
+          if (totalPages <= 1) return;
+
+          let html = `<ul class="pagination justify-content-center custom-pagination">`;
+
+          // Botón Anterior
+          html += `<li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${
+                      currentPage - 1
+                    })"><i class="bi bi-chevron-left"></i></a>
+                 </li>`;
+
+          // Números
+          for (let i = 1; i <= totalPages; i++) {
+            html += `<li class="page-item ${i === currentPage ? "active" : ""}">
+                        <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                      </li>`;
+          }
+
+          // Botón Siguiente
+          html += `<li class="page-item ${
+            currentPage === totalPages ? "disabled" : ""
+          }">
+                    <a class="page-link" href="#" onclick="changePage(${
+                      currentPage + 1
+                    })"><i class="bi bi-chevron-right"></i></a>
+                 </li>`;
+
+          html += `</ul>`;
+          paginationContainer.innerHTML = html;
+        }
+
+        /**
+         * Función global para cambiar página (expuesta al HTML).
+         */
+        function changePage(page) {
+          const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+          if (page < 1 || page > totalPages) return;
+
+          currentPage = page;
+          renderProducts();
+          renderPagination();
+
+          if (productsContainer) {
+            productsContainer.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        }
+        window.changePage = changePage; // Exportar al scope global
+
+        /**
+         * Sincroniza el estado de los iconos de marca superiores con los checkboxes del sidebar.
+         */
+        function syncBrandIcons() {
+          const selectedBrands = Array.from(brandCheckboxes)
+            .filter((cb) => cb.checked)
+            .map((cb) => cb.value);
+
+          brandPills.forEach((p) => p.classList.remove("active"));
+
+          if (selectedBrands.length === 1) {
+            const activePill = document.querySelector(
+              `.brand-pill[data-brand="${selectedBrands[0]}"]`
+            );
+            if (activePill) activePill.classList.add("active");
+          }
+        }
+
+        // ----------------------------------------------------
+        // --- 4. LISTENERS E INICIALIZACIÓN ---
+        // ----------------------------------------------------
+
+        // Listeners del Sidebar
+        [...brandCheckboxes, ...ramCheckboxes, ...storageCheckboxes].forEach(
+          (cb) => {
+            cb.addEventListener("change", () => {
+              syncBrandIcons();
+              applyFilters();
+            });
+          }
+        );
+
+        if (priceRange) {
+          priceRange.addEventListener("input", (e) => {
+            if (priceValue) priceValue.textContent = `$${e.target.value}`;
+            applyFilters();
+          });
+        }
+
+        if (searchInput) searchInput.addEventListener("keyup", applyFilters);
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            // Resetear filtros
+            document
+              .querySelectorAll('input[type="checkbox"]')
+              .forEach((cb) => (cb.checked = false));
+            if (priceRange) priceRange.value = 1000;
+            if (priceValue) priceValue.textContent = "$1000";
+            if (searchInput) searchInput.value = "";
+
+            // Resetear visuales
+            brandPills.forEach((p) => p.classList.remove("active"));
+
+            applyFilters();
+          });
+        }
+
+        // Listener de Iconos de Marca (Top)
+        brandPills.forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const brand = pill.getAttribute("data-brand");
+
+            if (brand === "all") {
+              brandCheckboxes.forEach((cb) => (cb.checked = false));
+              brandPills.forEach((p) => p.classList.remove("active"));
+            } else {
+              brandCheckboxes.forEach((cb) => (cb.checked = false));
+              const targetCheckbox = document.getElementById(
+                `brand${brand.charAt(0).toUpperCase() + brand.slice(1)}`
+              );
+              if (targetCheckbox) targetCheckbox.checked = true;
+
+              brandPills.forEach((p) => p.classList.remove("active"));
+              pill.classList.add("active");
+            }
+
+            applyFilters();
+          });
+        });
+
+        // Listener para el cambio de switch de moneda
+        if (currencySwitch) {
+          currencySwitch.addEventListener("change", applyCurrencyConversion);
+        }
+
+        // --- INICIALIZACIÓN FINAL ---
+        // 1. Obtener la tasa de cambio al cargar la página
+        fetchExchangeRate().then(() => {
+          // 2. Aplicar la conversión inicial a todos los elementos (incluso fuera del grid)
+          applyCurrencyConversion();
+          // 3. Aplicar filtros e iniciar la renderización (la cual llama a applyCurrencyConversion de nuevo)
+          applyFilters();
+        });
+      });
+    </script>
+  </body>
+</html>
